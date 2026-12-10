@@ -15,7 +15,7 @@
       --navy: #06213f;
       --yellow: #ffdf22;
       --page: #e9eef4;
-      --sidebar-width: 148px;
+      --sidebar-width: 190px;
       --header-height: 46px;
       --footer-height: 25px;
     }
@@ -111,13 +111,13 @@
 
     .login-input-row {
       display: flex;
-      min-height: 46px;
+      min-height: 56px;
       align-items: center;
       gap: 12px;
-      padding: 0 16px;
+      padding: 0 20px;
       border: 1px solid rgba(60, 67, 75, .14);
       border-radius: 30px;
-      background: rgba(255, 255, 255, .34);
+      background: rgba(255, 255, 255, .4);
       box-shadow: 0 2px 8px rgba(45, 37, 14, .12);
       direction: rtl;
     }
@@ -138,6 +138,11 @@
       stroke-width: 2.4;
     }
 
+    .login-input-row .login-solid-icon {
+      fill: #111;
+      stroke: none;
+    }
+
     .login-input-row input {
       width: 100%;
       min-width: 0;
@@ -146,7 +151,7 @@
       background: transparent;
       color: #071e36;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       text-align: right;
     }
@@ -257,6 +262,10 @@
 
     .password-reset-toast[hidden] { display: none; }
 
+    .password-reset-toast.is-success {
+      background: #218c54;
+    }
+
     .password-reset-toast.is-visible {
       animation: password-reset-toast-in .38s cubic-bezier(.2, .8, .2, 1) both;
     }
@@ -360,7 +369,8 @@
 
     .student-name { margin: 0 0 1px; font-size: 11px; font-weight: 700; text-align: center; white-space: nowrap; }
     .student-status { margin: 0; justify-content: center; font-size: 10px; }
-    .sidebar .student-name { font-size: 10px; line-height: 1.15; }
+    .sidebar .student-name { font-size: 12px; font-weight: 800; line-height: 1.2; }
+    .sidebar .student-status { font-size: 11px; line-height: 1.2; }
 
     .nav-heading {
       margin: 7px 10px 5px;
@@ -492,6 +502,7 @@
     }
 
     .action-link svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+    .topbar .topbar-actions .solid-topbar-icon { width: 16px; height: 16px; fill: currentColor; stroke: none; }
 
     .notification-popover {
       position: absolute;
@@ -670,17 +681,26 @@
     .profile-detail strong { color: #ee4050; }
 
     .student-code-button {
-      display: block;
+      display: flex;
       width: min(45%, 400px);
       min-width: 260px;
       min-height: 31px;
       margin: 0 auto;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
       border: 0;
       border-radius: 3px;
       background: var(--navy);
       color: #fff;
       font-size: 13px;
       font-weight: 700;
+    }
+
+    .student-code-icon {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 15px;
     }
 
     .student-code-button:hover { background: #0b3158; }
@@ -942,7 +962,7 @@
       .student-code-body { padding: 18px 14px; }
       .student-qr-frame { width: min(280px, 100%); padding: 16px; }
 
-      body.sidebar-open { --sidebar-width: clamp(128px, 35vw, 148px); }
+      body.sidebar-open { --sidebar-width: clamp(160px, 50vw, 190px); }
       body.sidebar-open .sidebar {
         width: var(--sidebar-width);
         transform: translateX(0);
@@ -955,7 +975,7 @@
         text-align: center;
       }
       body.sidebar-open .sidebar .student-name {
-        font-size: 9.5px;
+        font-size: 12px;
         white-space: normal;
       }
       body.sidebar-open .nav-link {
@@ -1014,8 +1034,13 @@
     <symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4 1.4-1.1A8 8 0 0 1 7 12a8 8 0 0 1 .1-1l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2z"/></symbol>
     <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></symbol>
+    <symbol id="icon-topbar-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7 9a7 7 0 0 0-14 0h14z"/></symbol>
+    <symbol id="icon-topbar-bell" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-5v-6a6 6 0 0 0-5-5.91V4a1 1 0 0 0-2 0v1.09A6 6 0 0 0 6 11v6l-2 2v1h16v-1z"/></symbol>
+    <symbol id="icon-topbar-logout" viewBox="0 0 24 24"><path d="M11 3h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-9v-3h9V6h-9zM13 12l-6-6v4H2v4h5v4z"/></symbol>
+    <symbol id="icon-login-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0v1h-15z"/></symbol>
     <symbol id="icon-logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></symbol>
     <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="icon-login-lock" viewBox="0 0 24 24"><path d="M7 9V7a5 5 0 0 1 10 0v2h-2V7a3 3 0 0 0-6 0v2z"/><rect x="4" y="9" width="16" height="13" rx="2"/><circle cx="12" cy="14" r="1" fill="#fff"/><path d="M11 14h2l.8 4h-3.6z" fill="#fff"/></symbol>
     <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="icon-eye-off" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/><path d="m3 3 18 18"/></symbol>
     <symbol id="icon-login" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></symbol>
@@ -1039,11 +1064,11 @@
       <h1>تسجيل الدخول</h1>
       <form class="login-form" id="loginForm">
         <div class="login-input-row">
-          <svg aria-hidden="true"><use href="#icon-user"/></svg>
+        <svg class="login-solid-icon" aria-hidden="true"><use href="#icon-login-user"/></svg>
           <input id="loginUsername" name="username" type="text" inputmode="numeric" autocomplete="username" placeholder="اسم المستخدم" aria-label="اسم المستخدم" required>
         </div>
         <div class="login-input-row">
-          <svg aria-hidden="true"><use href="#icon-lock"/></svg>
+        <svg class="login-solid-icon" aria-hidden="true"><use href="#icon-login-lock"/></svg>
           <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="كلمة السر" aria-label="كلمة السر" required>
           <button class="password-visibility" id="passwordVisibility" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false">
             <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-eye-off"/></svg>
@@ -1063,7 +1088,7 @@
     <div class="student-profile" id="personal-data">
       <img class="student-mark" src="assets/msa-logo.png" alt="شعار MSA">
       <div>
-        <p class="student-name">بلال أمير سيد عثمان</p>
+        <p class="student-name">بلال أمير سيد</p>
         <p class="student-status"><span class="status-dot" aria-hidden="true"></span><span>خريج</span></p>
       </div>
     <span class="compact-brand" aria-hidden="true">M.S.A</span>
@@ -1099,11 +1124,11 @@
       </div>
       <div class="topbar-actions">
         <button class="icon-button" id="notificationToggle" type="button" aria-label="الإشعارات، لا توجد إشعارات" aria-expanded="false" aria-controls="notifications">
-          <svg><use href="#icon-bell"/></svg><span class="notification-count">0</span>
+          <svg class="solid-topbar-icon"><use href="#icon-topbar-bell"/></svg><span class="notification-count">0</span>
           <span class="button-label">الإشعارات</span>
         </button>
-        <button class="action-link" id="studentDataToggle" type="button" aria-controls="studentProfileView" aria-expanded="false"><svg><use href="#icon-user"/></svg><span>البيانات الشخصية</span></button>
-        <button class="action-link" id="logoutToggle" type="button"><svg><use href="#icon-logout"/></svg><span>تسجيل الخروج</span></button>
+        <button class="action-link" id="studentDataToggle" type="button" aria-controls="studentProfileView" aria-expanded="false"><svg class="solid-topbar-icon"><use href="#icon-topbar-user"/></svg><span>البيانات الشخصية</span></button>
+        <button class="action-link" id="logoutToggle" type="button"><svg class="solid-topbar-icon"><use href="#icon-topbar-logout"/></svg><span>تسجيل الخروج</span></button>
       </div>
       <div class="topbar-profile student-profile" aria-label="بيانات الطالب">
         <img class="student-mark" src="assets/msa-logo.png" alt="شعار MSA">
@@ -1227,39 +1252,42 @@
         </div>
       </section>
       <section class="empty-page action-view" id="committee" aria-label="اللجنة" hidden>
-        <button class="service-show-button" type="button"><svg aria-hidden="true"><use href="#icon-eye"/></svg>عرض اللجنة</button>
+        <button class="service-show-button" type="button"><svg aria-hidden="true"><use href="#icon-eye"/></svg><span class="service-button-label">عرض اللجنة</span></button>
         <p role="status" hidden>لا توجد لجان حاليا</p>
       </section>
       <section class="empty-page action-view" id="exam-dates" aria-label="مواعيد الامتحانات" hidden>
-        <button class="service-show-button" type="button"><svg aria-hidden="true"><use href="#icon-eye"/></svg>عرض مواعيد الامتحانات</button>
+        <button class="service-show-button" type="button"><svg aria-hidden="true"><use href="#icon-eye"/></svg><span class="service-button-label">عرض مواعيد الامتحانات</span></button>
         <p role="status" hidden>لا توجد امتحانات</p>
       </section>
       <section class="empty-page action-view" id="exam-hall" aria-label="غرفة الامتحان" hidden>
-        <button class="service-show-button" type="button"><svg aria-hidden="true"><use href="#icon-eye"/></svg>عرض غرفة الامتحان</button>
+        <button class="service-show-button" type="button"><svg aria-hidden="true"><use href="#icon-eye"/></svg><span class="service-button-label">عرض غرفة الامتحان</span></button>
         <p role="status" hidden>لا توجد امتحانات</p>
       </section>
       <section class="empty-page action-view" id="exam-results" aria-label="امتحانات أديتها" hidden>
-        <button class="service-show-button" type="button"><svg aria-hidden="true"><use href="#icon-eye"/></svg>عرض امتحانات أديتها</button>
+        <button class="service-show-button" type="button"><svg aria-hidden="true"><use href="#icon-eye"/></svg><span class="service-button-label">عرض امتحانات أديتها</span></button>
         <p role="status" hidden>لا توجد امتحانات</p>
       </section>
       <section class="empty-page action-view" id="lectures" aria-label="المحاضرات" hidden>
-        <button class="service-show-button" type="button"><svg aria-hidden="true"><use href="#icon-eye"/></svg>عرض المحاضرات</button>
+        <button class="service-show-button" type="button"><svg aria-hidden="true"><use href="#icon-eye"/></svg><span class="service-button-label">عرض المحاضرات</span></button>
         <p role="status" hidden>لا توجد بيانات</p>
       </section>
       <section class="empty-page action-view" id="tasks" aria-label="المهمات" hidden>
-        <button class="service-show-button" type="button"><svg aria-hidden="true"><use href="#icon-eye"/></svg>عرض المهمات</button>
+        <button class="service-show-button" type="button"><svg aria-hidden="true"><use href="#icon-eye"/></svg><span class="service-button-label">عرض المهمات</span></button>
         <p role="status" hidden>لا توجد بيانات</p>
       </section>
       <section class="empty-page action-view" id="research" aria-label="الأبحاث" hidden>
-        <button class="service-show-button" type="button"><svg aria-hidden="true"><use href="#icon-eye"/></svg>عرض الأبحاث</button>
+        <button class="service-show-button" type="button"><svg aria-hidden="true"><use href="#icon-eye"/></svg><span class="service-button-label">عرض الأبحاث</span></button>
         <p role="status" hidden>لا توجد بيانات</p>
       </section>
       <section class="empty-page action-view" id="faculty-evaluation" aria-label="تقييم عضو التدريس" hidden>
-        <button class="service-show-button" type="button"><svg aria-hidden="true"><use href="#icon-eye"/></svg>عرض تقييم عضو التدريس</button>
+        <button class="service-show-button" type="button"><svg aria-hidden="true"><use href="#icon-eye"/></svg><span class="service-button-label">عرض تقييم عضو التدريس</span></button>
         <p role="status" hidden>لا توجد بيانات</p>
       </section>
       <section class="empty-page action-view" id="results" aria-label="النتيجة" hidden>
-        <button class="service-show-button" type="button"><svg aria-hidden="true"><use href="#icon-eye"/></svg>عرض النتيجة</button>
+        <button class="service-show-button" type="button">
+          <svg aria-hidden="true"><use href="#icon-eye"/></svg>
+          <span class="service-button-label">عرض النتيجة</span>
+        </button>
         <p role="status" hidden><strong>الطالب خريج – تم اعتماد نتيجة التخرج</strong></p>
       </section>
       <section class="profile-view" id="studentProfileView" aria-label="البيانات الشخصية" hidden>
@@ -1273,8 +1301,18 @@
             <p class="profile-detail"><strong>الرقم القومي:</strong><span>30408172200714</span></p>
             <p class="profile-detail"><strong>الكود:</strong><span>202210421</span></p>
           </div>
-          <button class="student-code-button" id="studentCodeToggle" type="button" aria-haspopup="dialog" aria-controls="studentCodeModal">عرض رمز الطالب</button>
+          <button class="student-code-button" id="studentCodeToggle" type="button" aria-haspopup="dialog" aria-controls="studentCodeModal">
+            عرض رمز الطالب
+            <svg class="student-code-icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M5 5h3v3H5zM16 5h3v3h-3zM5 16h3v3H5zM13 13h3v3h-3zM18 13h3v3h-3zM13 18h2v3h-2zM17 18h2v2h-2zM20 17h1v4h-1z" fill="currentColor"/>
+            </svg>
+          </button>
         </div>
+      </section>
+      <section class="empty-page section-loading" id="sectionLoading" role="status" aria-live="polite" hidden>
+        <span class="section-loading-spinner" aria-hidden="true"></span>
+        <span id="sectionLoadingLabel"></span>
       </section>
     </main>
 
@@ -1333,6 +1371,27 @@
   </div>
 
   <script>
+    const githubPagesRoute = window.location.hostname.endsWith('.github.io');
+    const githubLoginBase = (() => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('githubLogin') === '1') {
+        const requestedBase = params.get('base') || '';
+        const base = requestedBase.startsWith('/') && !requestedBase.startsWith('//')
+          ? requestedBase.replace(/\/+$/, '')
+          : '';
+        window.history.replaceState(null, '', `${base}/login`);
+        return base;
+      }
+
+      if (!githubPagesRoute) return '';
+      const path = window.location.pathname.replace(/\/index\.html$/i, '').replace(/\/$/, '');
+      if (path.endsWith('/login')) return path.slice(0, -6);
+      if (window.location.pathname === `${path}/` || window.location.pathname === `${path}/index.html`) {
+        window.history.replaceState(null, '', `${path}/login`);
+      }
+      return path;
+    })();
+
     const loginNationalId = '30408172200714';
     const loginScreen = document.getElementById('loginScreen');
     const loginForm = document.getElementById('loginForm');
@@ -1344,6 +1403,13 @@
     const passwordResetToast = document.getElementById('passwordResetToast');
     const passwordResetToastClose = document.getElementById('passwordResetToastClose');
     const passwordResetToastMessage = passwordResetToast.querySelector('p');
+    const passwordResetToastIcon = passwordResetToast.querySelector('svg path');
+    const notificationSound = new Audio(
+      githubPagesRoute
+        ? `${githubLoginBase}/assets/audio/notification-ding.mp3`
+        : 'assets/audio/notification-ding.mp3'
+    );
+    notificationSound.preload = 'auto';
     const logoutToggle = document.getElementById('logoutToggle');
     const menuToggle = document.getElementById('menuToggle');
     const notificationToggle = document.getElementById('notificationToggle');
@@ -1367,6 +1433,13 @@
       ['#results', document.getElementById('results')]
     ]);
     const navLinks = new Map(Array.from(document.querySelectorAll('.sidebar .nav-link'), (link) => [link.getAttribute('href'), link]));
+    const sectionLoading = document.getElementById('sectionLoading');
+    const sectionLoadingLabel = document.getElementById('sectionLoadingLabel');
+    const sectionLoadingMessages = new Map([
+      ['#courses', 'جارٍ تحميل المقررات الدراسية...'],
+      ['#student-guide', 'جارٍ تحميل دليل الطالب...'],
+      ['#course-book', 'جارٍ تحميل كتاب المادة...']
+    ]);
     const printCoursesButton = document.getElementById('printCoursesButton');
     const printGuideButton = document.getElementById('printGuideButton');
     const printBookButton = document.getElementById('printBookButton');
@@ -1388,6 +1461,7 @@
     const studentCodeToggle = document.getElementById('studentCodeToggle');
     const studentCodeModal = document.getElementById('studentCodeModal');
     let passwordResetToastTimeout;
+    let sectionLoadingTimeout;
 
     function setSidebarOpen(isOpen) {
       document.body.classList.toggle('sidebar-open', isOpen);
@@ -1423,34 +1497,19 @@
     }
 
     function playPasswordResetChime() {
-      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextConstructor) return;
-
-      const audioContext = new AudioContextConstructor();
-      const startTime = audioContext.currentTime;
-      [
-        { frequency: 880, delay: 0 },
-        { frequency: 1174.66, delay: 0.12 }
-      ].forEach(({ frequency, delay }) => {
-        const oscillator = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-        const noteStart = startTime + delay;
-        oscillator.type = 'sine';
-        oscillator.frequency.setValueAtTime(frequency, noteStart);
-        gain.gain.setValueAtTime(0.0001, noteStart);
-        gain.gain.exponentialRampToValueAtTime(0.12, noteStart + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0001, noteStart + 0.25);
-        oscillator.connect(gain);
-        gain.connect(audioContext.destination);
-        oscillator.start(noteStart);
-        oscillator.stop(noteStart + 0.26);
-      });
-      window.setTimeout(() => audioContext.close(), 500);
+      notificationSound.currentTime = 0;
+      const playback = notificationSound.play();
+      if (playback) {
+        playback.catch((error) => console.error('Notification sound playback failed.', error));
+      }
     }
 
-    function showPasswordResetToast(message) {
+    function showPasswordResetToast(message, isSuccess = false) {
       window.clearTimeout(passwordResetToastTimeout);
       passwordResetToastMessage.textContent = message;
+      passwordResetToast.classList.toggle('is-success', isSuccess);
+      passwordResetToastIcon.setAttribute('d', isSuccess ? 'm6 12 4 4 8-8' : 'm9 9 6 6m0-6-6 6');
+      passwordResetToastIcon.setAttribute('stroke', isSuccess ? '#218c54' : '#c0392b');
       passwordResetToast.hidden = false;
       passwordResetToast.classList.remove('is-visible');
       void passwordResetToast.offsetWidth;
@@ -1469,6 +1528,8 @@
     }
 
     function setPageVisible(hash) {
+      window.clearTimeout(sectionLoadingTimeout);
+      sectionLoading.hidden = true;
       const selectedView = pageViews.get(hash) || dashboardView;
       pageViews.forEach((view) => {
         view.hidden = view !== selectedView;
@@ -1477,8 +1538,40 @@
       studentDataToggle.setAttribute('aria-expanded', 'false');
     }
 
+    function showPage(hash, updateHistory = true) {
+      const route = pageViews.has(hash) ? hash : '#home';
+      window.clearTimeout(sectionLoadingTimeout);
+
+      if (updateHistory && window.location.hash !== route) {
+        window.history.pushState(null, '', route);
+      }
+
+      setActiveNavLink(navLinks.get(route));
+      setSidebarOpen(false);
+
+      const loadingMessage = sectionLoadingMessages.get(route);
+      if (!loadingMessage) {
+        setPageVisible(route);
+        return;
+      }
+
+      pageViews.forEach((view) => {
+        view.hidden = true;
+      });
+      studentProfileView.hidden = true;
+      studentDataToggle.setAttribute('aria-expanded', 'false');
+      sectionLoadingLabel.textContent = loadingMessage;
+      sectionLoading.hidden = false;
+      sectionLoadingTimeout = window.setTimeout(() => {
+        setPageVisible(route);
+        setActiveNavLink(navLinks.get(route));
+      }, 700);
+    }
+
     function setStudentProfileVisible(isVisible) {
       if (isVisible) {
+        window.clearTimeout(sectionLoadingTimeout);
+        sectionLoading.hidden = true;
         pageViews.forEach((view) => {
           view.hidden = true;
         });
@@ -1512,7 +1605,11 @@
         const route = pageViews.has(window.location.hash) ? window.location.hash : '#home';
         setPageVisible(route);
         setActiveNavLink(navLinks.get(route));
+        if (githubPagesRoute) {
+          window.history.replaceState(null, '', `${githubLoginBase}/home`);
+        }
         loginUsername.blur();
+        showPasswordResetToast('تم تسجيل الدخول بنجاح.', true);
       } else {
         loginError.hidden = true;
         showPasswordResetToast('خطأ في البيانات');
@@ -1577,10 +1674,10 @@
     });
 
     document.querySelectorAll('.dashboard-card').forEach((card) => {
-      card.addEventListener('click', () => {
+      card.addEventListener('click', (event) => {
+        event.preventDefault();
         const route = card.getAttribute('href');
-        setPageVisible(route);
-        setActiveNavLink(navLinks.get(route));
+        showPage(route);
       });
     });
 
@@ -1637,8 +1734,17 @@
     });
     document.querySelectorAll('.service-show-button').forEach((button) => {
       button.addEventListener('click', () => {
-        button.hidden = true;
-        button.nextElementSibling.hidden = false;
+        button.disabled = true;
+        button.classList.add('is-loading');
+        button.setAttribute('aria-busy', 'true');
+        button.querySelector('.service-button-label').textContent = 'جارٍ تحميل البيانات...';
+        window.setTimeout(() => {
+          button.hidden = true;
+          button.nextElementSibling.hidden = false;
+          if (button.closest('#results')) {
+            showPasswordResetToast('تم اعتماد نتيجة التخرج.', true);
+          }
+        }, 1500);
       });
     });
     document.addEventListener('keydown', (event) => {
@@ -1654,17 +1760,15 @@
     });
 
     document.querySelectorAll('.sidebar .nav-link').forEach((link) => {
-      link.addEventListener('click', () => {
-        setActiveNavLink(link);
-        setPageVisible(link.getAttribute('href'));
-        setSidebarOpen(false);
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        showPage(link.getAttribute('href'));
       });
     });
 
     window.addEventListener('hashchange', () => {
       if (pageViews.has(window.location.hash)) {
-        setPageVisible(window.location.hash);
-        setActiveNavLink(navLinks.get(window.location.hash));
+        showPage(window.location.hash, false);
       }
     });
 
@@ -1675,6 +1779,7 @@
     });
 
     document.addEventListener('contextmenu', (event) => {
+      if (event.target.matches('#loginUsername, #loginPassword')) return;
       event.preventDefault();
     });
 
