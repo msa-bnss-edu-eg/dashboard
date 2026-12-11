@@ -1426,15 +1426,16 @@
       }
 
       const path = window.location.pathname.replace(/\/index\.html$/i, '').replace(/\/$/, '');
+      if (window.location.pathname === `${path}/` || window.location.pathname === `${path}/index.html`) {
+        window.history.replaceState(null, '', `${path}/login`);
+        return path;
+      }
       if (path.endsWith('/login')) return path.slice(0, -6);
       if (path.endsWith('/dashboard')) return path.slice(0, -10);
       if (path.endsWith('/home')) {
         const base = path.slice(0, -5);
         window.history.replaceState(null, '', `${base}/dashboard`);
         return base;
-      }
-      if (window.location.pathname === `${path}/` || window.location.pathname === `${path}/index.html`) {
-        window.history.replaceState(null, '', `${path}/login`);
       }
       return path;
     })();
@@ -1450,11 +1451,7 @@
     const passwordResetToast = document.getElementById('passwordResetToast');
     const passwordResetToastMessage = passwordResetToast.querySelector('p');
     const passwordResetToastIcon = passwordResetToast.querySelector('svg path');
-    const notificationSound = new Audio(
-      githubPagesRoute
-        ? `${githubLoginBase}/assets/audio/notification-ding.mp3`
-        : 'assets/audio/notification-ding.mp3'
-    );
+    const notificationSound = new Audio(`${githubLoginBase}/assets/audio/notification-ding.mp3`);
     notificationSound.preload = 'auto';
     const logoutToggle = document.getElementById('logoutToggle');
     const menuToggle = document.getElementById('menuToggle');
@@ -1884,11 +1881,22 @@
     });
 
     document.addEventListener('contextmenu', (event) => {
-      if (event.target.matches('#loginUsername, #loginPassword')) return;
       event.preventDefault();
     });
 
     document.addEventListener('keydown', (event) => {
+      const key = event.key.toLowerCase();
+      const modifierPressed = event.ctrlKey || event.metaKey;
+      const isDeveloperToolsShortcut = key === 'f12'
+        || (modifierPressed && key === 'u')
+        || (modifierPressed && event.shiftKey && ['i', 'j', 'c', 'k'].includes(key));
+
+      if (isDeveloperToolsShortcut) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+
       if (event.key === 'Escape') {
         if (!studentCodeModal.hidden) {
           setStudentCodeModalOpen(false);
