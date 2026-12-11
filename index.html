@@ -17,7 +17,7 @@
       --page: #e9eef4;
       --sidebar-width: 190px;
       --header-height: 46px;
-      --footer-height: 25px;
+      --footer-height: 32px;
     }
 
     * { box-sizing: border-box; }
@@ -46,7 +46,7 @@
         radial-gradient(circle at 94% 48%, rgba(255, 255, 255, .78) 0 5%, transparent 12%),
         radial-gradient(circle at 55% 78%, rgba(255, 255, 255, .84) 0 6%, transparent 14%),
         radial-gradient(circle at 82% 91%, rgba(255, 255, 255, .9) 0 5%, transparent 12%),
-        linear-gradient(125deg, #f8d96e 0%, #fff4ca 48%, #f7d56c 100%);
+        linear-gradient(125deg, #c9ab7a 0%, #dcc18d 48%, #f3e3b8 100%);
       color: #071e36;
     }
 
@@ -78,7 +78,7 @@
       z-index: 1;
       top: 50%;
       left: 6%;
-      width: min(440px, 45vw);
+      width: clamp(303px, calc(85vw - 362px), 470px);
       transform: translateY(-50%);
       animation: brand-fade .55s ease-out both;
     }
@@ -94,9 +94,9 @@
     .login-form-wrap {
       position: absolute;
       z-index: 2;
-      top: 31%;
-      right: 9%;
-      width: min(338px, 42vw);
+      top: 32%;
+      right: 8.5%;
+      width: min(350px, 42vw);
       animation: login-enter .55s .08s ease-out both;
     }
 
@@ -107,17 +107,17 @@
       text-align: center;
     }
 
-    .login-form { display: grid; gap: 12px; }
+    .login-form { display: grid; gap: 14px; }
 
     .login-input-row {
       display: flex;
-      min-height: 56px;
+      min-height: 50px;
       align-items: center;
       gap: 12px;
       padding: 0 20px;
       border: 1px solid rgba(60, 67, 75, .14);
       border-radius: 30px;
-      background: rgba(255, 255, 255, .4);
+      background: rgba(255, 255, 255, .24);
       box-shadow: 0 2px 8px rgba(45, 37, 14, .12);
       direction: rtl;
     }
@@ -172,17 +172,14 @@
       padding: 0;
       border: 0;
       background: transparent;
-      color: #59636d;
+      color: #111;
     }
 
     .password-visibility svg {
       width: 18px;
       height: 18px;
-      fill: none;
-      stroke: currentColor;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-width: 1.8;
+      fill: currentColor;
+      stroke: none;
     }
 
     .forgot-password {
@@ -192,7 +189,7 @@
       border: 0;
       background: transparent;
       color: #151515;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       text-decoration: underline;
     }
@@ -204,7 +201,7 @@
     }
 
     .login-action {
-      min-width: 120px;
+      min-width: 128px;
       min-height: 41px;
       padding: 0 18px;
       border: 0;
@@ -237,15 +234,16 @@
       top: 12px;
       right: 12px;
       display: flex;
-      width: min(340px, calc(100vw - 24px));
+      width: min(300px, calc(100vw - 24px));
       align-items: center;
       gap: 10px;
-      padding: 14px 42px 14px 14px;
+      padding: 18px 42px 18px 16px;
       overflow: hidden;
       border-radius: 3px;
       background: #c0392b;
       box-shadow: 0 5px 16px rgba(0, 0, 0, .24);
       color: #fff;
+      cursor: pointer;
       direction: rtl;
     }
 
@@ -258,16 +256,26 @@
       background: rgba(255, 255, 255, .9);
       content: "";
       transform-origin: right center;
+      transition: opacity .15s ease;
     }
 
     .password-reset-toast[hidden] { display: none; }
+    .password-reset-toast:hover::after {
+      opacity: 0;
+      animation-play-state: paused;
+    }
 
     .password-reset-toast.is-success {
       background: #218c54;
     }
 
     .password-reset-toast.is-visible {
-      animation: password-reset-toast-in .38s cubic-bezier(.2, .8, .2, 1) both;
+      animation: password-reset-toast-in .28s ease-out both;
+    }
+
+    .password-reset-toast.is-hiding {
+      animation: password-reset-toast-out .2s ease-in both;
+      pointer-events: none;
     }
 
     .password-reset-toast.is-visible::after {
@@ -277,37 +285,41 @@
     .password-reset-toast p {
       flex: 1;
       margin: 0;
-      font-size: 13px;
+      font-size: 16px;
       font-weight: 700;
-      line-height: 1.55;
+      line-height: 1.4;
     }
 
     .password-reset-toast svg {
-      width: 21px;
-      height: 21px;
-      flex: 0 0 21px;
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
     }
 
     .password-reset-toast-close {
       position: absolute;
-      top: 5px;
-      right: 7px;
+      top: 8px;
+      right: 8px;
       display: grid;
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       place-items: center;
       padding: 0;
       border: 0;
       background: transparent;
       color: #fff;
-      font-size: 17px;
+      font-size: 19px;
       font-weight: 700;
       line-height: 1;
     }
 
     @keyframes password-reset-toast-in {
-      from { opacity: 0; transform: translateY(-18px); }
+      from { opacity: 0; transform: translateY(-8px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes password-reset-toast-out {
+      to { opacity: 0; transform: translateY(-8px); }
     }
 
     @keyframes password-reset-toast-progress {
@@ -315,7 +327,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .password-reset-toast.is-visible { animation-duration: .01ms; }
+      .password-reset-toast.is-visible,
+      .password-reset-toast.is-hiding { animation-duration: .01ms; }
     }
 
     @keyframes login-enter {
@@ -408,14 +421,11 @@
     }
 
     .nav-link svg {
-      width: 12px;
-      height: 12px;
-      flex: 0 0 12px;
-      fill: none;
-      stroke: currentColor;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-width: 2;
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+      fill: currentColor;
+      stroke: none;
     }
 
     .workspace {
@@ -495,7 +505,7 @@
       background: transparent;
       color: #fff;
       cursor: pointer;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
@@ -534,14 +544,14 @@
     .card-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px 7px;
+      gap: 20px 8px;
     }
 
     .dashboard-card {
       position: relative;
       display: flex;
       min-width: 0;
-      min-height: 72px;
+      min-height: 90px;
       align-items: stretch;
       justify-content: space-between;
       gap: 7px;
@@ -581,7 +591,7 @@
       min-width: 0;
       flex: 1;
       margin: 0;
-      padding: 7px 7px 6px 35px;
+      padding: 7px 8px 6px;
       font-size: 17px;
       font-weight: 700;
       line-height: 1.45;
@@ -589,38 +599,38 @@
       direction: rtl;
       overflow-wrap: normal;
       word-break: normal;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .card-icon {
       display: grid;
-      width: 70px;
-      flex: 0 0 70px;
+      width: 90px;
+      flex: 0 0 90px;
       place-items: center;
       background: var(--navy);
       color: #fff;
     }
 
-    .card-icon svg { width: 35px; height: 35px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.2; transition: transform .25s ease; }
+    .card-icon svg { width: 44px; height: 44px; fill: currentColor; stroke: none; transition: transform .25s ease; }
 
     .card-mini-icon {
       position: absolute;
       bottom: 9px;
       left: 9px;
       display: grid;
-      width: 25px;
-      height: 25px;
+      width: 30px;
+      height: 30px;
       place-items: center;
       color: #050505;
     }
 
     .card-mini-icon svg {
-      width: 23px;
-      height: 23px;
-      fill: none;
-      stroke: currentColor;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-width: 2.7;
+      width: 27px;
+      height: 27px;
+      fill: currentColor;
+      stroke: none;
       transition: transform .25s ease;
     }
 
@@ -641,8 +651,8 @@
 
     .profile-panel {
       width: 100%;
-      min-height: 340px;
-      padding: 10px 24px 28px;
+      min-height: 380px;
+      padding: 14px 30px 32px;
       border: 1px dashed #315c80;
       border-radius: 17px;
       background: #fff;
@@ -651,8 +661,8 @@
 
     .profile-logo {
       display: block;
-      width: 82px;
-      height: 82px;
+      width: 92px;
+      height: 92px;
       margin: 0 auto;
       border: 2px solid #ee6b17;
       border-radius: 50%;
@@ -663,8 +673,8 @@
     .profile-details {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 25px 32px;
-      margin: 28px 8px 30px;
+      gap: 30px 38px;
+      margin: 30px 12px 34px;
     }
 
     .profile-detail {
@@ -673,7 +683,7 @@
       gap: 4px;
       align-items: baseline;
       margin: 0;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       line-height: 1.65;
     }
@@ -684,7 +694,7 @@
       display: flex;
       width: min(45%, 400px);
       min-width: 260px;
-      min-height: 31px;
+      min-height: 36px;
       margin: 0 auto;
       align-items: center;
       justify-content: center;
@@ -693,7 +703,7 @@
       border-radius: 3px;
       background: var(--navy);
       color: #fff;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
     }
 
@@ -852,7 +862,7 @@
       padding: 0 8px;
       background: var(--navy);
       color: #fff;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       text-align: center;
     }
@@ -949,9 +959,9 @@
       .workspace { margin-right: 0; }
       main { padding: 25px 16px 40px; }
       .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .dashboard-card { min-height: 76px; }
-      .card-icon { width: 54px; flex-basis: 54px; }
-      .card-icon svg { width: 30px; height: 30px; }
+      .dashboard-card { min-height: 90px; }
+      .card-icon { width: 72px; flex-basis: 72px; }
+      .card-icon svg { width: 38px; height: 38px; }
       .card-title { padding-left: 32px; font-size: 15px; }
       .profile-view { width: 100%; min-height: calc(100vh - var(--header-height) - var(--footer-height) - 66px); margin-inline: 0; }
       .profile-panel { min-height: 0; padding: 14px 16px 20px; }
@@ -1006,6 +1016,10 @@
       .profile-details { grid-template-columns: 1fr; gap: 11px; }
     }
 
+    @media (max-width: 360px) {
+      footer.site-footer { font-size: 10px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -1043,6 +1057,8 @@
     <symbol id="icon-login-lock" viewBox="0 0 24 24"><path d="M7 9V7a5 5 0 0 1 10 0v2h-2V7a3 3 0 0 0-6 0v2z"/><rect x="4" y="9" width="16" height="13" rx="2"/><circle cx="12" cy="14" r="1" fill="#fff"/><path d="M11 14h2l.8 4h-3.6z" fill="#fff"/></symbol>
     <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="icon-eye-off" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/><path d="m3 3 18 18"/></symbol>
+    <symbol id="icon-password-eye" viewBox="0 0 24 24"><path d="M12 4.5C6.5 4.5 2.3 8.1.5 12 2.3 15.9 6.5 19.5 12 19.5s9.7-3.6 11.5-7.5C21.7 8.1 17.5 4.5 12 4.5z"/><ellipse cx="12" cy="12" rx="4.5" ry="5.1" fill="#fff"/><circle cx="12" cy="12" r="2.4"/><circle cx="11.2" cy="11.2" r=".8" fill="#fff"/></symbol>
+    <symbol id="icon-password-eye-off" viewBox="0 0 24 24"><path d="M12 4.5C6.5 4.5 2.3 8.1.5 12 2.3 15.9 6.5 19.5 12 19.5s9.7-3.6 11.5-7.5C21.7 8.1 17.5 4.5 12 4.5z"/><ellipse cx="12" cy="12" rx="4.5" ry="5.1" fill="#fff"/><circle cx="12" cy="12" r="2.4"/><circle cx="11.2" cy="11.2" r=".8" fill="#fff"/><path d="m3.3 1.5 19.2 19.2-1.8 1.8L1.5 3.3z"/></symbol>
     <symbol id="icon-login" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></symbol>
     <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
     <symbol id="icon-id-card" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M6 16a3 3 0 0 1 6 0M14 9h4M14 13h4"/></symbol>
@@ -1053,6 +1069,18 @@
     <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M10.5 7v7M7 10.5h7"/></symbol>
     <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></symbol>
     <symbol id="icon-graduation" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></symbol>
+    <symbol id="icon-solid-courses" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M8 5h34v38H10a5 5 0 0 1-5-5V10a5 5 0 0 1 3-5zm5 7h23v4H13zm0 9h23v4H13zm0 9h23v4H13zm-5-23v31h3V7z"/></symbol>
+    <symbol id="icon-solid-open-book" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M24 13C18 7 10 5 3 6v31c8-1 15 1 21 6 6-5 13-7 21-6V6c-7-1-15 1-21 7zm-2 25c-5-4-11-6-16-5V10c6 0 12 2 16 6zm4 0c5-4 11-6 16-5V10c-6 0-12 2-16 6z"/></symbol>
+    <symbol id="icon-solid-guide" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M7 4h34a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zm1 5v30h32V9z"/><circle cx="18" cy="19" r="5"/><path d="M9 34a9 9 0 0 1 18 0zM30 15h7v3h-7zm0 7h7v3h-7zm0 7h7v3h-7z"/></symbol>
+    <symbol id="icon-solid-grid" viewBox="0 0 48 48"><rect x="4" y="4" width="17" height="17" rx="2"/><rect x="27" y="4" width="17" height="17" rx="2"/><rect x="4" y="27" width="17" height="17" rx="2"/><rect x="27" y="27" width="17" height="17" rx="2"/></symbol>
+    <symbol id="icon-solid-clock" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M24 2a22 22 0 1 0 0 44 22 22 0 0 0 0-44zm0 7a15 15 0 1 1 0 30 15 15 0 0 1 0-30z"/><path d="M22 12h4v11l9 6-2 3-11-7z"/></symbol>
+    <symbol id="icon-solid-monitor" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M5 4h38v31H5zm5 5v21h28V9z"/><path d="M20 34h8v6h8v4H12v-4h8z"/></symbol>
+    <symbol id="icon-solid-exams" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M6 5h36a3 3 0 0 1 3 3v32a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm3 6v7h7v-7zm12 1h18v4H21zm-12 12v7h7v-7zm12 1h18v4H21zm-12 12v3h7v-3zm12 0h18v3H21z"/></symbol>
+    <symbol id="icon-solid-lectures" viewBox="0 0 48 48"><path d="M3 19 24 4l21 15v25h-9V27H12v17H3zm17 3h8v-8l-4-3-4 3z"/><path d="M16 28h5v16h-5zm11 0h5v16h-5z"/></symbol>
+    <symbol id="icon-solid-tasks" viewBox="0 0 48 48"><path d="m3 9 4 4 8-9 3 3L7 19l-7-7zm18-2h25v5H21zM3 23l4 4 8-9 3 3L7 33l-7-7zm18-2h25v5H21zM3 37l4 4 8-9 3 3L7 47l-7-7zm18-2h25v5H21z"/></symbol>
+    <symbol id="icon-solid-research" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M20 2a18 18 0 1 0 10 33l12 12 5-5-12-12A18 18 0 0 0 20 2zm0 7a11 11 0 1 1 0 22 11 11 0 0 1 0-22z"/><path d="M18 13h4v5h5v4h-5v5h-4v-5h-5v-4h5z"/></symbol>
+    <symbol id="icon-solid-star" viewBox="0 0 48 48"><path d="m24 2 7 14 15 2-11 11 3 16-14-8-14 8 3-16L2 18l15-2z"/></symbol>
+    <symbol id="icon-solid-results" viewBox="0 0 48 48"><path d="m2 14 22-11 22 11-22 11zm8 4 4 2v10c6 7 18 7 24 0V20l4-2v17c-9 10-23 10-32 0zM43 15h3v18h-3z"/></symbol>
   </svg>
 
   <main class="login-screen" id="loginScreen" aria-label="تسجيل الدخول">
@@ -1062,20 +1090,20 @@
 
     <div class="login-form-wrap">
       <h1>تسجيل الدخول</h1>
-      <form class="login-form" id="loginForm">
+      <form class="login-form" id="loginForm" novalidate>
         <div class="login-input-row">
         <svg class="login-solid-icon" aria-hidden="true"><use href="#icon-login-user"/></svg>
-          <input id="loginUsername" name="username" type="text" inputmode="numeric" autocomplete="username" placeholder="اسم المستخدم" aria-label="اسم المستخدم" required>
+          <input id="loginUsername" name="username" type="text" inputmode="numeric" autocomplete="username" placeholder="أسم المستخدم" aria-label="أسم المستخدم" required>
         </div>
         <div class="login-input-row">
         <svg class="login-solid-icon" aria-hidden="true"><use href="#icon-login-lock"/></svg>
           <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="كلمة السر" aria-label="كلمة السر" required>
           <button class="password-visibility" id="passwordVisibility" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-eye-off"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-password-eye-off"/></svg>
           </button>
         </div>
-        <button class="forgot-password" id="forgotPassword" type="button">هل نسيت كلمة السر؟</button>
-        <p class="login-message" id="loginError" role="alert" hidden>اسم المستخدم أو كلمة المرور غير صحيحة.</p>
+        <button class="forgot-password" id="forgotPassword" type="button">هل نسيت كلمة السر ؟</button>
+        <p class="login-message" id="loginError" role="alert" hidden>أسم المستخدم أو كلمة المرور غير صحيحة.</p>
         <div class="login-actions">
           <button class="login-action login-submit" type="submit">تسجيل الدخول</button>
           <a class="login-action official-site" href="https://msa-bns.edu.eg/" target="_blank" rel="noopener noreferrer">الموقع الرسمي</a>
@@ -1097,25 +1125,25 @@
     <p class="nav-heading">لوحة التحكم</p>
     <nav aria-label="التنقل الرئيسي">
       <ul class="nav-list">
-        <li><a class="nav-link active" href="#home" aria-current="page"><svg><use href="#icon-home"/></svg><span>الرئيسية</span></a></li>
-        <li><a class="nav-link" href="#courses"><svg><use href="#icon-book"/></svg><span>المقررات الدراسية</span></a></li>
-        <li><a class="nav-link" href="#student-guide"><svg><use href="#icon-id-card"/></svg><span>دليل الطالب</span></a></li>
-        <li><a class="nav-link" href="#course-book"><svg><use href="#icon-open-book"/></svg><span>كتاب المادة</span></a></li>
-        <li><a class="nav-link" href="#committee"><svg><use href="#icon-grid"/></svg><span>اللجنة</span></a></li>
-        <li><a class="nav-link" href="#exam-dates"><svg><use href="#icon-clock"/></svg><span>مواعيد الامتحانات</span></a></li>
-        <li><a class="nav-link" href="#exam-hall"><svg><use href="#icon-monitor"/></svg><span>غرفة الامتحان</span></a></li>
-        <li><a class="nav-link" href="#exam-results"><svg><use href="#icon-list"/></svg><span>امتحانات أديتها</span></a></li>
-        <li><a class="nav-link" href="#lectures"><svg><use href="#icon-video"/></svg><span>المحاضرات</span></a></li>
-        <li><a class="nav-link" href="#tasks"><svg><use href="#icon-calendar"/></svg><span>المهمات</span></a></li>
-        <li><a class="nav-link" href="#research"><svg><use href="#icon-search"/></svg><span>الأبحاث</span></a></li>
-        <li><a class="nav-link" href="#faculty-evaluation"><svg><use href="#icon-star"/></svg><span>تقييم عضو التدريس</span></a></li>
-        <li><a class="nav-link" href="#results"><svg><use href="#icon-graduation"/></svg><span>النتيجة</span></a></li>
+        <li><a class="nav-link active" id="dashboardNavLink" href="/dashboard" aria-current="page"><svg><use href="#icon-home"/></svg><span>الرئيسية</span></a></li>
+        <li><a class="nav-link" href="#courses"><svg><use href="#icon-solid-courses"/></svg><span>المقررات الدراسية</span></a></li>
+        <li><a class="nav-link" href="#student-guide"><svg><use href="#icon-solid-guide"/></svg><span>دليل الطالب</span></a></li>
+        <li><a class="nav-link" href="#course-book"><svg><use href="#icon-solid-open-book"/></svg><span>كتاب المادة</span></a></li>
+        <li><a class="nav-link" href="#committee"><svg><use href="#icon-solid-grid"/></svg><span>اللجنة</span></a></li>
+        <li><a class="nav-link" href="#exam-dates"><svg><use href="#icon-solid-clock"/></svg><span>مواعيد الامتحانات</span></a></li>
+        <li><a class="nav-link" href="#exam-hall"><svg><use href="#icon-solid-monitor"/></svg><span>غرفة الامتحان</span></a></li>
+        <li><a class="nav-link" href="#exam-results"><svg><use href="#icon-solid-exams"/></svg><span>امتحانات أديتها</span></a></li>
+        <li><a class="nav-link" href="#lectures"><svg><use href="#icon-solid-lectures"/></svg><span>المحاضرات</span></a></li>
+        <li><a class="nav-link" href="#tasks"><svg><use href="#icon-solid-tasks"/></svg><span>المهمات</span></a></li>
+        <li><a class="nav-link" href="#research"><svg><use href="#icon-solid-research"/></svg><span>الأبحاث</span></a></li>
+        <li><a class="nav-link" href="#faculty-evaluation"><svg><use href="#icon-solid-star"/></svg><span>تقييم عضو التدريس</span></a></li>
+        <li><a class="nav-link" href="#results"><svg><use href="#icon-solid-results"/></svg><span>النتيجة</span></a></li>
       </ul>
     </nav>
   </aside>
   <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
 
-  <div class="workspace" id="home">
+  <div class="workspace" id="dashboard">
     <header class="topbar">
       <div class="topbar-start">
         <button class="icon-button" id="menuToggle" type="button" aria-label="فتح القائمة الجانبية" aria-expanded="false" aria-controls="sidebar">
@@ -1146,18 +1174,18 @@
     <main>
       <section id="dashboardView" aria-label="الخدمات الطلابية">
         <div class="card-grid">
-          <a class="dashboard-card" id="coursesCard" href="#courses"><span class="card-icon"><svg><use href="#icon-book"/></svg></span><h3 class="card-title">المقررات الدراسية</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-book"/></svg></span></a>
-          <a class="dashboard-card" id="courseBookCard" href="#course-book"><span class="card-icon"><svg><use href="#icon-open-book"/></svg></span><h3 class="card-title">كتاب المادة</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-open-book"/></svg></span></a>
-          <a class="dashboard-card" id="studentGuideCard" href="#student-guide"><span class="card-icon"><svg><use href="#icon-id-card"/></svg></span><h3 class="card-title">دليل الطالب</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-id-card"/></svg></span></a>
-          <a class="dashboard-card" id="committeeCard" href="#committee"><span class="card-icon"><svg><use href="#icon-grid"/></svg></span><h3 class="card-title">اللجنة</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-grid"/></svg></span></a>
-          <a class="dashboard-card" id="examDatesCard" href="#exam-dates"><span class="card-icon"><svg><use href="#icon-clock"/></svg></span><h3 class="card-title">مواعيد الامتحانات</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-clock"/></svg></span></a>
-          <a class="dashboard-card" id="examHallCard" href="#exam-hall"><span class="card-icon"><svg><use href="#icon-monitor"/></svg></span><h3 class="card-title">غرفة الامتحان</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-monitor"/></svg></span></a>
-          <a class="dashboard-card" id="examResultsCard" href="#exam-results"><span class="card-icon"><svg><use href="#icon-list"/></svg></span><h3 class="card-title">امتحانات أديتها</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-list"/></svg></span></a>
-          <a class="dashboard-card" id="lecturesCard" href="#lectures"><span class="card-icon"><svg><use href="#icon-video"/></svg></span><h3 class="card-title">المحاضرات</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-video"/></svg></span></a>
-          <a class="dashboard-card" id="tasksCard" href="#tasks"><span class="card-icon"><svg><use href="#icon-calendar"/></svg></span><h3 class="card-title">المهمات</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-calendar"/></svg></span></a>
-          <a class="dashboard-card" id="researchCard" href="#research"><span class="card-icon"><svg><use href="#icon-search"/></svg></span><h3 class="card-title">الأبحاث</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-search"/></svg></span></a>
-          <a class="dashboard-card" id="facultyEvaluationCard" href="#faculty-evaluation"><span class="card-icon"><svg><use href="#icon-star"/></svg></span><h3 class="card-title">تقييم عضو التدريس</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-star"/></svg></span></a>
-          <a class="dashboard-card" id="resultsCard" href="#results"><span class="card-icon"><svg><use href="#icon-graduation"/></svg></span><h3 class="card-title">النتيجة</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-graduation"/></svg></span></a>
+          <a class="dashboard-card" id="coursesCard" href="#courses"><span class="card-icon"><svg><use href="#icon-solid-courses"/></svg></span><h3 class="card-title">المقررات الدراسية</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-solid-courses"/></svg></span></a>
+          <a class="dashboard-card" id="studentGuideCard" href="#student-guide"><span class="card-icon"><svg><use href="#icon-solid-guide"/></svg></span><h3 class="card-title">دليل الطالب</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-solid-guide"/></svg></span></a>
+          <a class="dashboard-card" id="courseBookCard" href="#course-book"><span class="card-icon"><svg><use href="#icon-solid-open-book"/></svg></span><h3 class="card-title">كتاب المادة</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-solid-open-book"/></svg></span></a>
+          <a class="dashboard-card" id="committeeCard" href="#committee"><span class="card-icon"><svg><use href="#icon-solid-grid"/></svg></span><h3 class="card-title">اللجنة</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-solid-grid"/></svg></span></a>
+          <a class="dashboard-card" id="examDatesCard" href="#exam-dates"><span class="card-icon"><svg><use href="#icon-solid-clock"/></svg></span><h3 class="card-title">مواعيد الامتحانات</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-solid-clock"/></svg></span></a>
+          <a class="dashboard-card" id="examHallCard" href="#exam-hall"><span class="card-icon"><svg><use href="#icon-solid-monitor"/></svg></span><h3 class="card-title">غرفة الامتحان</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-solid-monitor"/></svg></span></a>
+          <a class="dashboard-card" id="examResultsCard" href="#exam-results"><span class="card-icon"><svg><use href="#icon-solid-exams"/></svg></span><h3 class="card-title">امتحانات أديتها</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-solid-exams"/></svg></span></a>
+          <a class="dashboard-card" id="lecturesCard" href="#lectures"><span class="card-icon"><svg><use href="#icon-solid-lectures"/></svg></span><h3 class="card-title">المحاضرات</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-solid-lectures"/></svg></span></a>
+          <a class="dashboard-card" id="tasksCard" href="#tasks"><span class="card-icon"><svg><use href="#icon-solid-tasks"/></svg></span><h3 class="card-title">المهمات</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-solid-tasks"/></svg></span></a>
+          <a class="dashboard-card" id="researchCard" href="#research"><span class="card-icon"><svg><use href="#icon-solid-research"/></svg></span><h3 class="card-title">الأبحاث</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-solid-research"/></svg></span></a>
+          <a class="dashboard-card" id="facultyEvaluationCard" href="#faculty-evaluation"><span class="card-icon"><svg><use href="#icon-solid-star"/></svg></span><h3 class="card-title">تقييم عضو التدريس</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-solid-star"/></svg></span></a>
+          <a class="dashboard-card" id="resultsCard" href="#results"><span class="card-icon"><svg><use href="#icon-solid-results"/></svg></span><h3 class="card-title">النتيجة</h3><span class="card-mini-icon" aria-hidden="true"><svg><use href="#icon-solid-results"/></svg></span></a>
         </div>
       </section>
       <section class="courses-view" id="courses" aria-label="المقررات الدراسية" hidden>
@@ -1363,7 +1391,7 @@
 
   <div class="password-reset-toast" id="passwordResetToast" role="alert" aria-live="assertive" hidden>
     <button class="password-reset-toast-close" id="passwordResetToastClose" type="button" aria-label="إغلاق الإشعار">&times;</button>
-    <p>لإعادة تعيين كلمة المرور، يرجى التواصل مع شؤون الطلاب.</p>
+    <p>من فضلك قم بإرسال أسم المستخدم بإيميل رسمي وسيتم التواصل معك علي الفور</p>
     <svg aria-hidden="true" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="10" fill="currentColor"/>
       <path d="m9 9 6 6m0-6-6 6" fill="none" stroke="#c0392b" stroke-linecap="round" stroke-width="2"/>
@@ -1374,18 +1402,37 @@
     const githubPagesRoute = window.location.hostname.endsWith('.github.io');
     const githubLoginBase = (() => {
       const params = new URLSearchParams(window.location.search);
-      if (params.get('githubLogin') === '1') {
+      const requestedRoute = params.get('appRoute');
+      if (requestedRoute === 'login' || requestedRoute === 'dashboard' || params.get('githubLogin') === '1') {
         const requestedBase = params.get('base') || '';
         const base = requestedBase.startsWith('/') && !requestedBase.startsWith('//')
           ? requestedBase.replace(/\/+$/, '')
           : '';
-        window.history.replaceState(null, '', `${base}/login`);
+        const route = requestedRoute === 'dashboard' ? 'dashboard' : 'login';
+        const requestedHash = params.get('hash') || '';
+        const hash = /^#[a-z-]+$/.test(requestedHash) ? requestedHash : '';
+        window.history.replaceState(null, '', `${base}/${route}${hash}`);
         return base;
       }
 
-      if (!githubPagesRoute) return '';
+      if (!githubPagesRoute) {
+        const path = window.location.pathname.replace(/\/index\.html$/i, '').replace(/\/$/, '');
+        if (!path) {
+          window.history.replaceState(null, '', '/login');
+        } else if (path.endsWith('/home')) {
+          window.history.replaceState(null, '', `${path.slice(0, -5)}/dashboard`);
+        }
+        return '';
+      }
+
       const path = window.location.pathname.replace(/\/index\.html$/i, '').replace(/\/$/, '');
       if (path.endsWith('/login')) return path.slice(0, -6);
+      if (path.endsWith('/dashboard')) return path.slice(0, -10);
+      if (path.endsWith('/home')) {
+        const base = path.slice(0, -5);
+        window.history.replaceState(null, '', `${base}/dashboard`);
+        return base;
+      }
       if (window.location.pathname === `${path}/` || window.location.pathname === `${path}/index.html`) {
         window.history.replaceState(null, '', `${path}/login`);
       }
@@ -1401,7 +1448,6 @@
     const passwordVisibility = document.getElementById('passwordVisibility');
     const forgotPassword = document.getElementById('forgotPassword');
     const passwordResetToast = document.getElementById('passwordResetToast');
-    const passwordResetToastClose = document.getElementById('passwordResetToastClose');
     const passwordResetToastMessage = passwordResetToast.querySelector('p');
     const passwordResetToastIcon = passwordResetToast.querySelector('svg path');
     const notificationSound = new Audio(
@@ -1418,7 +1464,7 @@
     const studentDataToggle = document.getElementById('studentDataToggle');
     const dashboardView = document.getElementById('dashboardView');
     const pageViews = new Map([
-      ['#home', dashboardView],
+      ['#dashboard', dashboardView],
       ['#courses', document.getElementById('courses')],
       ['#course-book', document.getElementById('course-book')],
       ['#student-guide', document.getElementById('student-guide')],
@@ -1432,7 +1478,15 @@
       ['#faculty-evaluation', document.getElementById('faculty-evaluation')],
       ['#results', document.getElementById('results')]
     ]);
-    const navLinks = new Map(Array.from(document.querySelectorAll('.sidebar .nav-link'), (link) => [link.getAttribute('href'), link]));
+    const dashboardNavLink = document.getElementById('dashboardNavLink');
+    dashboardNavLink.setAttribute('href', `${githubLoginBase}/dashboard`);
+    if (window.location.hash === '#home') {
+      window.history.replaceState(null, '', `${githubLoginBase}/dashboard`);
+    }
+    const navLinks = new Map(Array.from(document.querySelectorAll('.sidebar .nav-link'), (link) => [
+      link === dashboardNavLink ? '#dashboard' : link.getAttribute('href'),
+      link
+    ]));
     const sectionLoading = document.getElementById('sectionLoading');
     const sectionLoadingLabel = document.getElementById('sectionLoadingLabel');
     const sectionLoadingMessages = new Map([
@@ -1461,6 +1515,9 @@
     const studentCodeToggle = document.getElementById('studentCodeToggle');
     const studentCodeModal = document.getElementById('studentCodeModal');
     let passwordResetToastTimeout;
+    let passwordResetToastHideTimeout;
+    let passwordResetToastStartedAt;
+    let passwordResetToastRemaining = 6000;
     let sectionLoadingTimeout;
 
     function setSidebarOpen(isOpen) {
@@ -1506,26 +1563,56 @@
 
     function showPasswordResetToast(message, isSuccess = false) {
       window.clearTimeout(passwordResetToastTimeout);
+      window.clearTimeout(passwordResetToastHideTimeout);
+      passwordResetToastHideTimeout = undefined;
+      passwordResetToastRemaining = 6000;
+      passwordResetToastStartedAt = Date.now();
       passwordResetToastMessage.textContent = message;
       passwordResetToast.classList.toggle('is-success', isSuccess);
       passwordResetToastIcon.setAttribute('d', isSuccess ? 'm6 12 4 4 8-8' : 'm9 9 6 6m0-6-6 6');
       passwordResetToastIcon.setAttribute('stroke', isSuccess ? '#218c54' : '#c0392b');
       passwordResetToast.hidden = false;
+      passwordResetToast.classList.remove('is-hiding');
       passwordResetToast.classList.remove('is-visible');
       void passwordResetToast.offsetWidth;
       passwordResetToast.classList.add('is-visible');
       playPasswordResetChime();
-      passwordResetToastTimeout = window.setTimeout(() => {
-        passwordResetToast.hidden = true;
-        passwordResetToast.classList.remove('is-visible');
-      }, 6000);
+      if (!passwordResetToast.matches(':hover')) {
+        passwordResetToastTimeout = window.setTimeout(hidePasswordResetToast, passwordResetToastRemaining);
+      } else {
+        passwordResetToastTimeout = undefined;
+      }
     }
 
     function hidePasswordResetToast() {
       window.clearTimeout(passwordResetToastTimeout);
-      passwordResetToast.hidden = true;
+      passwordResetToastTimeout = undefined;
+      passwordResetToastRemaining = 0;
       passwordResetToast.classList.remove('is-visible');
+      if (passwordResetToast.hidden) return;
+      passwordResetToast.classList.add('is-hiding');
+      window.clearTimeout(passwordResetToastHideTimeout);
+      passwordResetToastHideTimeout = window.setTimeout(() => {
+        passwordResetToast.hidden = true;
+        passwordResetToast.classList.remove('is-hiding');
+        passwordResetToastHideTimeout = undefined;
+      }, 200);
     }
+
+    passwordResetToast.addEventListener('mouseenter', () => {
+      if (passwordResetToast.hidden || passwordResetToastTimeout === undefined) return;
+      window.clearTimeout(passwordResetToastTimeout);
+      passwordResetToastTimeout = undefined;
+      passwordResetToastRemaining = Math.max(0, passwordResetToastRemaining - (Date.now() - passwordResetToastStartedAt));
+    });
+
+    passwordResetToast.addEventListener('mouseleave', () => {
+      if (passwordResetToast.hidden || passwordResetToastTimeout !== undefined) return;
+      passwordResetToastStartedAt = Date.now();
+      passwordResetToastTimeout = window.setTimeout(hidePasswordResetToast, passwordResetToastRemaining);
+    });
+
+    passwordResetToast.addEventListener('click', hidePasswordResetToast);
 
     function setPageVisible(hash) {
       window.clearTimeout(sectionLoadingTimeout);
@@ -1539,11 +1626,15 @@
     }
 
     function showPage(hash, updateHistory = true) {
-      const route = pageViews.has(hash) ? hash : '#home';
+      const route = pageViews.has(hash) ? hash : '#dashboard';
       window.clearTimeout(sectionLoadingTimeout);
 
-      if (updateHistory && window.location.hash !== route) {
-        window.history.pushState(null, '', route);
+      const dashboardUrl = `${githubLoginBase}/dashboard`;
+      const routeChanged = route === '#dashboard'
+        ? window.location.pathname !== dashboardUrl || window.location.hash !== ''
+        : window.location.hash !== route;
+      if (updateHistory && routeChanged) {
+        window.history.pushState(null, '', route === '#dashboard' ? dashboardUrl : route);
       }
 
       setActiveNavLink(navLinks.get(route));
@@ -1569,13 +1660,19 @@
     }
 
     function setStudentProfileVisible(isVisible) {
+      window.clearTimeout(sectionLoadingTimeout);
       if (isVisible) {
-        window.clearTimeout(sectionLoadingTimeout);
-        sectionLoading.hidden = true;
         pageViews.forEach((view) => {
           view.hidden = true;
         });
-        studentProfileView.hidden = false;
+        studentProfileView.hidden = true;
+        sectionLoadingLabel.textContent = 'جارٍ تحميل البيانات الشخصية...';
+        sectionLoading.hidden = false;
+        sectionLoadingTimeout = window.setTimeout(() => {
+          sectionLoading.hidden = true;
+          studentProfileView.hidden = false;
+          sectionLoadingTimeout = undefined;
+        }, 700);
       } else {
         setPageVisible(window.location.hash);
       }
@@ -1596,18 +1693,26 @@
     loginForm.addEventListener('submit', (event) => {
       event.preventDefault();
 
+      const missingUsername = !loginUsername.value.trim();
+      const missingPassword = !loginPassword.value.trim();
+      if (missingUsername || missingPassword) {
+        loginError.hidden = true;
+        showPasswordResetToast('من فضلك ضع جميع المطلوب');
+        (missingUsername ? loginUsername : loginPassword).focus();
+        return;
+      }
+
       if (loginUsername.value.trim() === loginNationalId && loginPassword.value === loginNationalId) {
         loginError.hidden = true;
         hidePasswordResetToast();
         loginForm.reset();
         loginScreen.hidden = true;
         document.body.classList.add('authenticated');
-        const route = pageViews.has(window.location.hash) ? window.location.hash : '#home';
+        const route = pageViews.has(window.location.hash) ? window.location.hash : '#dashboard';
         setPageVisible(route);
         setActiveNavLink(navLinks.get(route));
-        if (githubPagesRoute) {
-          window.history.replaceState(null, '', `${githubLoginBase}/home`);
-        }
+        const dashboardUrl = `${githubLoginBase}/dashboard${route === '#dashboard' ? '' : route}`;
+        window.history.replaceState(null, '', dashboardUrl);
         loginUsername.blur();
         showPasswordResetToast('تم تسجيل الدخول بنجاح.', true);
       } else {
@@ -1620,14 +1725,14 @@
     passwordVisibility.addEventListener('click', () => {
       const shouldShowPassword = loginPassword.type === 'password';
       loginPassword.type = shouldShowPassword ? 'text' : 'password';
-      passwordVisibility.querySelector('use').setAttribute('href', shouldShowPassword ? '#icon-eye' : '#icon-eye-off');
+      passwordVisibility.querySelector('use').setAttribute('href', shouldShowPassword ? '#icon-password-eye' : '#icon-password-eye-off');
       passwordVisibility.setAttribute('aria-pressed', String(shouldShowPassword));
       passwordVisibility.setAttribute('aria-label', shouldShowPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور');
     });
 
     forgotPassword.addEventListener('click', () => {
       loginError.hidden = true;
-      showPasswordResetToast('لإعادة تعيين كلمة المرور، يرجى التواصل مع شؤون الطلاب.');
+      showPasswordResetToast('من فضلك قم بإرسال أسم المستخدم بإيميل رسمي وسيتم التواصل معك علي الفور');
     });
 
     [loginUsername, loginPassword].forEach((input) => {
@@ -1635,8 +1740,6 @@
         loginError.hidden = true;
       });
     });
-
-    passwordResetToastClose.addEventListener('click', hidePasswordResetToast);
 
     logoutToggle.addEventListener('click', () => {
       document.body.classList.remove('authenticated', 'sidebar-open', 'sidebar-collapsed');
@@ -1650,6 +1753,7 @@
       loginError.hidden = true;
       hidePasswordResetToast();
       loginScreen.hidden = false;
+      window.history.replaceState(null, '', `${githubLoginBase}/login`);
       loginUsername.focus();
     });
 
@@ -1668,7 +1772,8 @@
 
     sidebarBackdrop.addEventListener('click', () => setSidebarOpen(false));
     studentDataToggle.addEventListener('click', () => {
-      setStudentProfileVisible(studentProfileView.hidden);
+      const isVisible = studentDataToggle.getAttribute('aria-expanded') === 'true';
+      setStudentProfileVisible(!isVisible);
       notifications.hidden = true;
       notificationToggle.setAttribute('aria-expanded', 'false');
     });

@@ -8,10 +8,16 @@
 <body>
   <script>
     const path = window.location.pathname.replace(/\/+$/, '');
-    const routeSuffix = path.endsWith('/login') ? '/login' : path.endsWith('/home') ? '/home' : '';
+    const routeSuffix = path.endsWith('/login')
+      ? '/login'
+      : path.endsWith('/dashboard')
+        ? '/dashboard'
+        : path.endsWith('/home')
+          ? '/home'
+          : '';
     if (routeSuffix) {
       const base = path.slice(0, -routeSuffix.length);
-      const params = new URLSearchParams({ githubLogin: '1', base });
+      const params = new URLSearchParams({ appRoute: 'login', base });
       window.location.replace(`${base || ''}/?${params.toString()}`);
     } else {
       document.body.textContent = 'Page not found';
